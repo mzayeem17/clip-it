@@ -49,13 +49,13 @@ dist/
 *.cache
 *.db
 *.sqlite3
-cache/
-temp/
-projects/
-outputs/
-exports/
-deliverables/
-test_output/
+/cache/
+/temp/
+/projects/
+/outputs/
+/exports/
+/deliverables/
+/test_output/
 
 # Secrets & Environment
 .env
