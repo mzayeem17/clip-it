@@ -1,0 +1,20 @@
+{
+  "name": "klipforge",
+  "displayName": "KlipForge AI Video Repurposing",
+  "version": "1.0.0",
+  "description": "Local-first open-source AI video repurposing and short-form content production toolkit.",
+  "author": "KlipForge Contributors",
+  "homepage": "https://github.com/your-org/KlipForge",
+  "skills": [
+    {
+      "name": "video-repurposing",
+      "path": "skills/video-repurposing/SKILL.md"
+    }
+  ],
+  "mcpServers": {
+    "klipforge-mcp": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "video_engine.mcp.server"]
+    }
+  }
+}
