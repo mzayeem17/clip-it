@@ -12,6 +12,7 @@ if str(src_dir) not in sys.path:
     sys.path.insert(0, str(src_dir))
 
 from video_engine.media.probe import probe_media, find_binary
+from video_engine.ingestion.downloader import download_media, is_valid_url
 from video_engine.transcription.transcriber import Transcriber
 from video_engine.intelligence.clip_selector import ClipSelector
 from video_engine.captions.presets import PRESETS, get_preset
@@ -20,6 +21,16 @@ from video_engine.rendering.renderer import VideoRenderer, detect_video_encoder
 from video_engine.quality.validator import QualityValidator
 from video_engine.projects.manager import ProjectManager
 from video_engine.schemas.models import EditDecisionList, LayoutConfig, SocialMetadata
+
+
+def resolve_source(source: str) -> str:
+    """If source is an HTTP/HTTPS URL, download it first; otherwise return local path."""
+    if is_valid_url(source):
+        print(f"📥 Detected remote URL. Downloading via yt-dlp: {source}...")
+        downloaded = download_media(source, output_dir="downloads")
+        print(f"✅ Downloaded to: {downloaded}")
+        return downloaded
+    return source
 
 
 def cmd_doctor(args):
@@ -60,7 +71,8 @@ def cmd_doctor(args):
 
 def cmd_inspect(args):
     """Inspect media file."""
-    info = probe_media(args.source)
+    src = resolve_source(args.source)
+    info = probe_media(src)
     if args.json:
         print(info.model_dump_json(indent=2))
     else:
@@ -73,8 +85,9 @@ def cmd_inspect(args):
 
 def cmd_transcribe(args):
     """Transcribe speech in media file."""
+    src = resolve_source(args.source)
     transcriber = Transcriber(model_size=args.model_size)
-    res = transcriber.transcribe(args.source, language=args.language)
+    res = transcriber.transcribe(src, language=args.language)
     if args.json:
         print(res.model_dump_json(indent=2))
     else:
@@ -86,8 +99,9 @@ def cmd_transcribe(args):
 
 def cmd_clips(args):
     """Identify candidate clips from media file."""
+    src = resolve_source(args.source)
     transcriber = Transcriber()
-    t = transcriber.transcribe(args.source)
+    t = transcriber.transcribe(src)
     selector = ClipSelector(mode=args.mode)
     clips = selector.select_clips(
         transcript=t,
@@ -110,6 +124,7 @@ def cmd_clips(args):
 
 def cmd_render(args):
     """Render short-form video from parameters."""
+    src = resolve_source(args.source)
     out_dir = Path(args.output).parent
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -120,7 +135,7 @@ def cmd_render(args):
     ass_path = None
     if not args.no_captions:
         transcriber = Transcriber()
-        t = transcriber.transcribe(args.source)
+        t = transcriber.transcribe(src)
         builder = ASSBuilder(preset=preset)
         ass_path = str(Path(args.output).with_suffix(".ass"))
         builder.build_ass(t, args.start, args.end, ass_path)
@@ -128,7 +143,7 @@ def cmd_render(args):
     edl = EditDecisionList(
         project_id=args.project or "cli_proj",
         clip_id="clip_001",
-        source_media_path=args.source,
+        source_media_path=src,
         start_time=args.start,
         end_time=args.end,
         output_width=1080,
