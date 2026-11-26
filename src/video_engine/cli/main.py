@@ -134,11 +134,29 @@ def cmd_render(args):
     # Subtitles
     ass_path = None
     if not args.no_captions:
+        print(f"🎙️ Transcribing clip audio ({args.start:.1f}s to {args.end:.1f}s)...")
+        clip_dur = args.end - args.start
+        temp_wav = Path(args.output).with_suffix(".temp.wav")
+        ffmpeg_bin = find_binary("ffmpeg")
+        cmd_extract = [
+            ffmpeg_bin, "-y",
+            "-ss", f"{args.start:.3f}", "-t", f"{clip_dur:.3f}",
+            "-i", str(src),
+            "-vn", "-acodec", "pcm_s16le", "-ar", "16000", "-ac", "1",
+            str(temp_wav)
+        ]
+        import subprocess
+        subprocess.run(cmd_extract, check=True, capture_output=True)
+
         transcriber = Transcriber()
-        t = transcriber.transcribe(src)
+        t = transcriber.transcribe(str(temp_wav))
+        if temp_wav.exists():
+            os.remove(temp_wav)
+
         builder = ASSBuilder(preset=preset)
         ass_path = str(Path(args.output).with_suffix(".ass"))
-        builder.build_ass(t, args.start, args.end, ass_path)
+        builder.build_ass(t, clip_start=0.0, clip_end=clip_dur, output_ass_path=ass_path)
+        print(f"✨ Kinetic ASS subtitles generated: {ass_path}")
 
     edl = EditDecisionList(
         project_id=args.project or "cli_proj",
