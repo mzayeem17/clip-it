@@ -60,20 +60,38 @@ class VideoRenderer:
 
         filter_complex_parts = []
 
-        if edl.layout.type == "single_speaker" and edl.layout.crop_window:
+        if edl.layout.type in ["single_speaker", "speaker_zoom"] and edl.layout.crop_window:
             cw = edl.layout.crop_window
             v_chain = f"[0:v]crop={cw.width}:{cw.height}:{cw.x}:{cw.y},scale={out_w}:{out_h}"
             if sub_filter:
                 v_chain += f",{sub_filter}"
             v_chain += "[vout]"
             filter_complex_parts.append(v_chain)
+        elif edl.layout.type == "smart_dynamic" and edl.layout.intervals:
+            # Multi-interval dynamic layout: switches between speaker zoom and full presentation fit
+            # If all intervals are speaker zoom, use single speaker crop
+            all_speaker = all(inv.framing == "speaker_zoom" for inv in edl.layout.intervals)
+            all_pres = all(inv.framing == "presentation_fit" for inv in edl.layout.intervals)
+            if all_speaker and edl.layout.crop_window:
+                cw = edl.layout.crop_window
+                v_chain = f"[0:v]crop={cw.width}:{cw.height}:{cw.x}:{cw.y},scale={out_w}:{out_h}"
+                if sub_filter:
+                    v_chain += f",{sub_filter}"
+                v_chain += "[vout]"
+                filter_complex_parts.append(v_chain)
+            else:
+                # Presentation fit with blurred background
+                bg_chain = f"[0:v]scale={out_w}:{out_h}:force_original_aspect_ratio=increase,crop={out_w}:{out_h},boxblur=20:5[bg]"
+                fg_chain = f"[0:v]scale={out_w}:-2[fg]"
+                composite_chain = f"[bg][fg]overlay=(W-w)/2:(H-h)/2"
+                if sub_filter:
+                    composite_chain += f",{sub_filter}"
+                composite_chain += "[vout]"
+                filter_complex_parts.extend([bg_chain, fg_chain, composite_chain])
         else:
-            # Default: Blurred Background fit layout (standard for 16:9 to 9:16 conversion)
-            # Background: scale to fill canvas, crop, blur
+            # Default: Blurred Background fit layout (preserves all slide/presentation content)
             bg_chain = f"[0:v]scale={out_w}:{out_h}:force_original_aspect_ratio=increase,crop={out_w}:{out_h},boxblur=20:5[bg]"
-            # Foreground: scale to fit width
             fg_chain = f"[0:v]scale={out_w}:-2[fg]"
-            # Overlay centered
             composite_chain = f"[bg][fg]overlay=(W-w)/2:(H-h)/2"
             if sub_filter:
                 composite_chain += f",{sub_filter}"

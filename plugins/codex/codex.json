@@ -1,7 +1,7 @@
 {
-  "name": "klipforge-codex",
+  "name": "clip-it-codex",
   "version": "1.0.0",
-  "description": "Codex integration for KlipForge video repurposing toolkit",
+  "description": "Codex integration for Clip-It video repurposing toolkit",
   "tools": [
     {
       "name": "inspect_media",

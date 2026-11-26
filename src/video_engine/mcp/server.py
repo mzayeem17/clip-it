@@ -1,4 +1,4 @@
-"""Local Model Context Protocol (MCP) server for KlipForge."""
+"""Local Model Context Protocol (MCP) server for Clip-It."""
 from __future__ import annotations
 import json
 import os
@@ -213,7 +213,7 @@ def run_stdio_mcp_server():
                     "id": req_id,
                     "result": {
                         "tools": [
-                            {"name": "get_capabilities", "description": "Get KlipForge processing capabilities."},
+                            {"name": "get_capabilities", "description": "Get Clip-It processing capabilities."},
                             {"name": "check_dependencies", "description": "Verify FFmpeg, ffprobe and Whisper runtime."},
                             {"name": "inspect_media", "description": "Inspect technical properties of a media file."},
                             {"name": "start_transcription", "description": "Transcribe speech with word-level timestamps."},

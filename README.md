@@ -1,4 +1,4 @@
-# KlipForge 🎬✨
+# Clip-It 🎬✨
 ### World-Class, 100% Free & Open-Source, Local-First AI Video Repurposing Toolkit
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
@@ -9,7 +9,7 @@
 
 > **"Bring your own AI. Bring your own content. Create without artificial limitations."**
 
-KlipForge converts authorized long-form videos into viral, high-retention short-form content for **YouTube Shorts, Instagram Reels, TikTok, LinkedIn Video, and X** without monthly subscription fees, forced watermarks, credit quotas, or cloud privacy risks.
+Clip-It converts authorized long-form videos into viral, high-retention short-form content for **YouTube Shorts, Instagram Reels, TikTok, LinkedIn Video, and X** without monthly subscription fees, forced watermarks, credit quotas, or cloud privacy risks.
 
 ---
 
@@ -37,8 +37,8 @@ KlipForge converts authorized long-form videos into viral, high-retention short-
 ### 2. Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/KlipForge.git
-cd KlipForge
+git clone https://github.com/your-org/Clip-It.git
+cd Clip-It
 
 # Create and activate virtual environment
 uv venv
@@ -48,12 +48,12 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 uv pip install -e .
 
 # Verify hardware & dependencies
-klipforge doctor
+clip-it doctor
 ```
 
 ### 3. Produce Your First Short in 1 Command
 ```bash
-klipforge render \
+clip-it render \
   --source ./podcast.mp4 \
   --start 12.5 \
   --end 42.0 \
@@ -64,7 +64,7 @@ klipforge render \
 
 ### 4. Launch the Local Visual Web Studio
 ```bash
-klipforge serve --port 8765
+clip-it serve --port 8765
 ```
 Open **`http://127.0.0.1:8765`** in your browser to inspect footage, scrub timestamps, preview kinetic caption styles, and export delivery packages with one click.
 
@@ -72,14 +72,14 @@ Open **`http://127.0.0.1:8765`** in your browser to inspect footage, scrub times
 
 ## 🤖 AI Agent & MCP Integration
 
-KlipForge is built from the ground up for autonomous coding agents.
+Clip-It is built from the ground up for autonomous coding agents.
 
 ### Google Antigravity & Claude Code
 Add to your project or user MCP configuration (`plugins/antigravity/plugin.json` or `claude mcp add`):
 ```json
 {
   "mcpServers": {
-    "klipforge": {
+    "clip-it": {
       "command": ".venv/bin/python",
       "args": ["-m", "video_engine.mcp.server"]
     }
@@ -110,7 +110,7 @@ Install the portable skill in `skills/video-repurposing/SKILL.md`. Your agent ca
 
 ## 💼 Agency & Freelancer Monetization
 
-KlipForge includes a dedicated operational guide:  
+Clip-It includes a dedicated operational guide:  
 **[`Building a Video Repurposing Service With Free and Open-Source Tools`](docs/user-guide/building-a-video-repurposing-service.md)**
 
 Learn how to:

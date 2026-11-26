@@ -15,9 +15,9 @@ def find_ytdlp() -> str:
     venv_ytdlp = Path(__file__).resolve().parents[3] / ".venv" / "bin" / "yt-dlp"
     if venv_ytdlp.exists() and os.access(venv_ytdlp, os.X_OK):
         return str(venv_ytdlp)
-    gta_ytdlp = "/Users/zayeem/Documents/Antigravity/gta6_shorts_automation/venv312/bin/yt-dlp"
-    if os.path.exists(gta_ytdlp):
-        return gta_ytdlp
+    local_bin = Path(os.path.expanduser("~/.local/bin/yt-dlp"))
+    if local_bin.exists() and os.access(local_bin, os.X_OK):
+        return str(local_bin)
     raise FileNotFoundError("yt-dlp binary not found. Please install yt-dlp.")
 
 

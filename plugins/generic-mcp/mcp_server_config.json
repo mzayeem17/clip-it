@@ -1,5 +1,5 @@
 {
-  "name": "klipforge-mcp-server",
+  "name": "clip-it-mcp-server",
   "transport": "stdio",
   "command": ".venv/bin/python",
   "args": ["-m", "video_engine.mcp.server"],

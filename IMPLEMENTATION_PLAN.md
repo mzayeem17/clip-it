@@ -1,4 +1,4 @@
-# Implementation Plan: KlipForge V1
+# Implementation Plan: Clip-It V1
 
 ## Phase 0: Research, Naming, and Architecture (Completed)
 - [x] Competitor analysis matrix (OpusClip, Klap, Vizard, Descript, OpenShorts, etc.)

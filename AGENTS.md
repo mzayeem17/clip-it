@@ -1,6 +1,6 @@
 # AGENTS.md — Agent Collaboration & System Context
 
-Welcome to the KlipForge project. This document guides AI agents (Antigravity, Claude Code, Codex, Cursor, and custom subagents) interacting with or extending this repository.
+Welcome to the Clip-It project. This document guides AI agents (Antigravity, Claude Code, Codex, Cursor, and custom subagents) interacting with or extending this repository.
 
 ## Architecture Principles
 1. **Single Processing Core:** All interfaces (CLI, Web UI, MCP, and Agent Skill) call `src/video_engine`. Never write duplicate processing code.

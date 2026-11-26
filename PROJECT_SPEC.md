@@ -1,8 +1,8 @@
-# Project Specification: KlipForge (Internal: clipforge / video_engine)
+# Project Specification: Clip-It (Internal: clipforge / video_engine)
 *Open-Source AI Video Repurposing Toolkit*
 
 ## 1. Overview
-KlipForge is an open-source, local-first AI video repurposing engine designed to transform authorized long-form videos into high-retention short-form content (YouTube Shorts, Instagram Reels, TikTok, LinkedIn Video) without mandatory cloud subscriptions, recurring fees, or forced watermarks.
+Clip-It is an open-source, local-first AI video repurposing engine designed to transform authorized long-form videos into high-retention short-form content (YouTube Shorts, Instagram Reels, TikTok, LinkedIn Video) without mandatory cloud subscriptions, recurring fees, or forced watermarks.
 
 ## 2. Core Functional Requirements
 1. **Source Ingestion:** Local media (MP4, MOV, MKV, WebM, MP3, WAV), direct URLs, audio tracks, and podcast feeds with integrity validation.

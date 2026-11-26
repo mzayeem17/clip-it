@@ -1,4 +1,4 @@
-"""Pydantic v2 domain schemas for KlipForge."""
+"""Pydantic v2 domain schemas for Clip-It."""
 from __future__ import annotations
 from typing import List, Optional, Dict, Any, Literal
 from pydantic import BaseModel, Field
@@ -97,12 +97,22 @@ class CropWindow(BaseModel):
     height: int
 
 
+class FramingInterval(BaseModel):
+    start_time: float
+    end_time: float
+    framing: Literal["speaker_zoom", "presentation_fit", "split_screen"] = "speaker_zoom"
+    crop_window: Optional[CropWindow] = None
+    confidence: float = 1.0
+    detected_type: str = "speaker"  # "speaker" or "presentation"
+
+
 class LayoutConfig(BaseModel):
-    type: Literal["single_speaker", "split_screen", "stacked", "blurred_bg", "fit"] = "blurred_bg"
+    type: Literal["single_speaker", "split_screen", "stacked", "blurred_bg", "fit", "smart_dynamic"] = "smart_dynamic"
     target_width: int = 1080
     target_height: int = 1920
     crop_window: Optional[CropWindow] = None
     blur_strength: int = 25
+    intervals: List[FramingInterval] = Field(default_factory=list)
 
 
 class EditDecisionList(BaseModel):

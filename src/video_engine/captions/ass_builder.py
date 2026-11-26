@@ -65,7 +65,7 @@ class ASSBuilder:
         # Construct ASS Header
         lines = [
             "[Script Info]",
-            "Title: KlipForge Kinetic Captions",
+            "Title: Clip-It Kinetic Captions",
             "ScriptType: v4.00+",
             f"PlayResX: {self.canvas_width}",
             f"PlayResY: {self.canvas_height}",

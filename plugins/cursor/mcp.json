@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "klipforge": {
+    "clip-it": {
       "command": ".venv/bin/python",
       "args": ["-m", "video_engine.mcp.server"]
     }

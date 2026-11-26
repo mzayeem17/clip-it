@@ -1,6 +1,6 @@
 # Third-Party Notices & Dependency Credits
 
-KlipForge integrates and utilizes the following open-source libraries and binaries:
+Clip-It integrates and utilizes the following open-source libraries and binaries:
 
 1. **FFmpeg** (https://ffmpeg.org)
    - License: LGPL v2.1+ / GPL v2+ (depending on build configuration)

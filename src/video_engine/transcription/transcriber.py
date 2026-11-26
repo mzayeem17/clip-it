@@ -54,6 +54,7 @@ class Transcriber:
         self,
         audio_or_video_path: str,
         language: Optional[str] = None,
+        task: str = "transcribe",  # "transcribe" (original language) or "translate" (translates to English)
         progress_callback: Optional[Callable[[float, str], None]] = None,
     ) -> TranscriptResult:
         """
@@ -84,6 +85,7 @@ class Transcriber:
             segments_generator, info = model.transcribe(
                 str(wav_file),
                 language=language,
+                task=task,
                 word_timestamps=True,
                 vad_filter=True,
             )

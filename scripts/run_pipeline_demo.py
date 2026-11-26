@@ -203,5 +203,8 @@ def run_pipeline(
 
 
 if __name__ == "__main__":
-    test_source = "/Users/zayeem/Documents/Antigravity/gta6_shorts_automation/discard/neon_viral_cut_24s.mp4"
-    run_pipeline(test_source)
+    test_source = sys.argv[1] if len(sys.argv) > 1 else "./sample.mp4"
+    if os.path.exists(test_source):
+        run_pipeline(test_source)
+    else:
+        print(f"Sample source file not found: {test_source}. Run with: python run_pipeline_demo.py <video.mp4>")

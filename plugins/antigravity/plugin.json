@@ -1,10 +1,10 @@
 {
-  "name": "klipforge",
-  "displayName": "KlipForge AI Video Repurposing",
+  "name": "clip-it",
+  "displayName": "Clip-It AI Video Repurposing",
   "version": "1.0.0",
   "description": "Local-first open-source AI video repurposing and short-form content production toolkit.",
-  "author": "KlipForge Contributors",
-  "homepage": "https://github.com/your-org/KlipForge",
+  "author": "Clip-It Contributors",
+  "homepage": "https://github.com/your-org/Clip-It",
   "skills": [
     {
       "name": "video-repurposing",
@@ -12,7 +12,7 @@
     }
   ],
   "mcpServers": {
-    "klipforge-mcp": {
+    "clip-it-mcp": {
       "command": ".venv/bin/python",
       "args": ["-m", "video_engine.mcp.server"]
     }

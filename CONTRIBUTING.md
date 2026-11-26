@@ -1,4 +1,4 @@
-# Contributing to KlipForge
+# Contributing to Clip-It
 
 We welcome contributions from engineers, creators, and designers!
 
@@ -11,8 +11,8 @@ We welcome contributions from engineers, creators, and designers!
 
 ## Local Development Setup
 ```bash
-git clone https://github.com/your-org/KlipForge.git
-cd KlipForge
+git clone https://github.com/your-org/Clip-It.git
+cd Clip-It
 uv venv
 source .venv/bin/activate
 uv pip install -e .
