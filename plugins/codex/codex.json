@@ -1,0 +1,15 @@
+{
+  "name": "klipforge-codex",
+  "version": "1.0.0",
+  "description": "Codex integration for KlipForge video repurposing toolkit",
+  "tools": [
+    {
+      "name": "inspect_media",
+      "command": ".venv/bin/python -m video_engine.cli.main inspect {file_path}"
+    },
+    {
+      "name": "render_short",
+      "command": ".venv/bin/python -m video_engine.cli.main render --source {source} --start {start} --end {end} --output {output}"
+    }
+  ]
+}

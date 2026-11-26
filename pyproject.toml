@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klipforge"
+version = "1.0.0.dev1"
+description = "World-class, completely free, open-source, local-first AI video repurposing and short-form content production toolkit."
+readme = "README.md"
+authors = [
+    { name = "KlipForge Contributors", email = "community@klipforge.org" }
+]
+license = { text = "Apache-2.0" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+keywords = ["video-editor", "ai-repurposing", "shorts", "reels", "tiktok", "transcription", "whisper", "ffmpeg", "mcp"]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0.0",
+    "faster-whisper>=1.0.0",
+    "opencv-python-headless>=4.8.0",
+    "numpy>=1.24.0",
+    "Pillow>=9.5.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+]
+cloud-ai = [
+    "google-genai>=3.0.0",
+    "requests>=2.31.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.0.280",
+]
+
+[project.scripts]
+klipforge = "video_engine.cli.main:main"
+clipforge = "video_engine.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
