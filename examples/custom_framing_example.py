@@ -23,12 +23,16 @@ from video_engine.quality.validator import QualityValidator
 from video_engine.projects.manager import ProjectManager
 
 
-def create_romanized_hinglish_short():
+def create_custom_short(source_video: str, start_time: float = 0.0, end_time: float = 30.0):
+    """Example of creating a 9:16 vertical short with kinetic captions and mobile full-screen zoom."""
     base_dir = Path(__file__).resolve().parents[1]
-    source_video = str(base_dir / "downloads" / "URmzMQd4nqc.mp4")
-    start_time = 364.5
-    end_time = 396.0
+    if not os.path.exists(source_video):
+        print(f"Source video not found: {source_video}. Provide path: python custom_framing_example.py <video.mp4>")
+        return
+
     clip_duration = end_time - start_time
+    out_dir = base_dir / "exports"
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     # Romanized Hinglish transcript segments with timing relative to 0.0
     raw_segments = [
@@ -135,4 +139,7 @@ def create_romanized_hinglish_short():
 
 
 if __name__ == "__main__":
-    create_romanized_hinglish_short()
+    src_file = sys.argv[1] if len(sys.argv) > 1 else "./sample.mp4"
+    st = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
+    et = float(sys.argv[3]) if len(sys.argv) > 3 else 30.0
+    create_custom_short(src_file, st, et)

@@ -10,7 +10,7 @@ readme = "README.md"
 authors = [
     { name = "Clip-It Contributors", email = "community@clip-it.org" }
 ]
-license = { text = "Apache-2.0" }
+license = { text = "MIT" }
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: End Users/Desktop",
