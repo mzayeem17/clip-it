@@ -40,6 +40,8 @@ def probe_media(file_path: str) -> MediaInfo:
     path = Path(file_path).resolve()
     if not path.exists():
         raise FileNotFoundError(f"Source file not found: {file_path}")
+    if not os.access(path, os.R_OK):
+        raise PermissionError(f"Permission denied reading file: {file_path}")
 
     ffprobe = find_binary("ffprobe")
     cmd = [
@@ -51,7 +53,10 @@ def probe_media(file_path: str) -> MediaInfo:
         str(path)
     ]
 
-    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    except (subprocess.CalledProcessError, RuntimeError) as e:
+        raise RuntimeError(f"ffprobe failed to probe media '{file_path}': {e}") from e
     data = json.loads(result.stdout)
 
     format_info = data.get("format", {})
