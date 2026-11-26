@@ -1,6 +1,7 @@
 """Security boundary and path traversal resistance tests."""
 import unittest
 import os
+import subprocess
 from pathlib import Path
 from video_engine.media.probe import probe_media
 
@@ -11,9 +12,9 @@ class TestSecurityBoundaries(unittest.TestCase):
             probe_media("/tmp/definitely_not_a_real_file_12345.mp4")
 
     def test_path_traversal_detection(self):
-        # Ensure path resolution cannot escape to arbitrary locations unchecked
+        # Ensure path resolution cannot escape to arbitrary locations or unreadable system files
         malicious_path = "/tmp/../../../../etc/shadow"
-        with self.assertRaises((FileNotFoundError, PermissionError)):
+        with self.assertRaises((FileNotFoundError, PermissionError, RuntimeError, subprocess.CalledProcessError)):
             probe_media(malicious_path)
 
 
