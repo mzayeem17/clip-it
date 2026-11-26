@@ -1,3 +1,2 @@
-from video_engine.cli.main import main
+"""Clip-It CLI package."""
 
-__all__ = ["main"]
