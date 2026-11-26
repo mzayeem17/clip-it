@@ -1,4 +1,4 @@
-# Project Status: KlipForge
+# Project Status: Clip-It
 
 **Current Phase:** Phase 1 (Core Video Processing Engine Implementation)  
 **Date:** November 2026  

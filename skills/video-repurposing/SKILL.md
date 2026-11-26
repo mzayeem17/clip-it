@@ -5,7 +5,7 @@ description: Universal AI video repurposing and short-form content production to
 
 # Video Repurposing Skill
 
-This skill teaches coding agents how to autonomously discover, plan, and produce high-retention short-form video assets from authorized long-form media using the local KlipForge engine.
+This skill teaches coding agents how to autonomously discover, plan, and produce high-retention short-form video assets from authorized long-form media using the local Clip-It engine.
 
 ## Quick Workflow Guide
 1. **Inspect Media:** Call `inspect_media(file_path)` to verify dimensions, duration, and audio presence.

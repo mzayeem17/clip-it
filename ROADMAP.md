@@ -1,4 +1,4 @@
-# Project Roadmap: KlipForge
+# Project Roadmap: Clip-It
 
 ## V1.0.0 — Initial Production Release (Current Target)
 - Local media ingestion and inspection (MP4, MOV, WebM, MP3, WAV)

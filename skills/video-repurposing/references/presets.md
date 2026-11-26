@@ -1,6 +1,6 @@
 # Caption Presets Reference
 
-KlipForge includes 10 built-in professional typography presets for Advanced SubStation Alpha (`.ass`):
+Clip-It includes 10 built-in professional typography presets for Advanced SubStation Alpha (`.ass`):
 
 1. **`bold_creator`** (Default): Bold uppercase text, bright cyber gold word highlight, heavy black outline. High retention for fast-paced TikTok / Reels.
 2. **`minimal_cinematic`**: Soft off-white typography with gentle sky blue highlights and subtle drop shadow. Ideal for aesthetic documentaries and lifestyle vlogs.

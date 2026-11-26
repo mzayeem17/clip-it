@@ -9,7 +9,7 @@
 
 | # | Candidate Name | GitHub Availability | PyPI Conflict Risk | Pronunciation & Memorability | Expandability (Beyond Shorts) | Overall Score (1-10) |
 |---|---|---|---|---|---|---|
-| 1 | **KlipForge** | Available / Clean | Low | High (Strong, industrial, creative) | Excellent | 9.4 |
+| 1 | **Clip-It** | Available / Clean | Low | High (Strong, industrial, creative) | Excellent | 9.4 |
 | 2 | **OpenShorts Studio** | Minor forks exist | Medium | High (Descriptive open-source) | Moderate | 8.2 |
 | 3 | **OmniCut** | Available / Clean | Low | High (Punchy, universal) | High | 9.1 |
 | 4 | **RepurposeFlow** | Available / Clean | Low | High (Clear agency utility) | High | 8.8 |
@@ -29,7 +29,7 @@
 ---
 
 ## 2. Recommended Permanent Candidates
-1. **KlipForge** (or **ClipForge**): Punchy, memorable, conveys solid engineering craftsmanship and video creation.
+1. **Clip-It** (or **ClipForge**): Punchy, memorable, conveys solid engineering craftsmanship and video creation.
 2. **OmniCut**: Broad appeal, ready for long-form, short-form, and multimodal repurposing.
 3. **ShortCraft**: Resonates with open-source makers, solopreneurs, and agencies.
 

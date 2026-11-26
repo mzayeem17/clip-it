@@ -1,4 +1,4 @@
-"""FastAPI Local Web Studio backend for KlipForge."""
+"""FastAPI Local Web Studio backend for Clip-It."""
 from __future__ import annotations
 import os
 import sys
@@ -31,7 +31,7 @@ from video_engine.schemas.models import (
     CandidateClip,
 )
 
-app = FastAPI(title="KlipForge Local Studio", version="1.0.0")
+app = FastAPI(title="Clip-It Local Studio", version="1.0.0")
 
 # Security: Restrict CORS strictly to local origins
 app.add_middleware(
@@ -80,7 +80,7 @@ class RenderRequest(BaseModel):
 def get_health():
     return {
         "status": "healthy",
-        "app": "KlipForge Studio",
+        "app": "Clip-It Studio",
         "version": "1.0.0",
         "engine": "FFmpeg 7.0 + faster-whisper CTranslate2",
     }
@@ -230,7 +230,7 @@ def index_page():
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KlipForge — AI Video Repurposing Studio</title>
+  <title>Clip-It — AI Video Repurposing Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -260,7 +260,7 @@ def index_page():
       </div>
       <div>
         <h1 class="font-bold text-lg leading-tight tracking-tight text-white flex items-center gap-2">
-          KlipForge <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-0.5 rounded-full border border-brand-500/30">V1.0 LOCAL</span>
+          Clip-It <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-0.5 rounded-full border border-brand-500/30">V1.0 LOCAL</span>
         </h1>
         <p class="text-xs text-gray-400">Open-Source AI Video Repurposing Toolkit</p>
       </div>
@@ -286,7 +286,7 @@ def index_page():
         <div class="space-y-4">
           <div>
             <label class="block text-xs font-medium text-gray-300 mb-1">Local Media File Path</label>
-            <input id="sourcePath" type="text" class="w-full bg-dark-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500" value="/Users/zayeem/Documents/Antigravity/gta6_shorts_automation/discard/neon_viral_cut_24s.mp4" placeholder="/path/to/video.mp4">
+            <input id="sourcePath" type="text" class="w-full bg-dark-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500" value="./sample.mp4" placeholder="/path/to/video.mp4">
           </div>
           <div class="flex gap-3">
             <button onclick="inspectMedia()" class="flex-1 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-sm font-medium py-2.5 rounded-xl transition">Inspect Media</button>

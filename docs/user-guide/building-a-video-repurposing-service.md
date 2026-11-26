@@ -9,7 +9,7 @@ Short-form video (YouTube Shorts, Instagram Reels, TikTok, and LinkedIn) is the 
 
 Commercial tools like OpusClip, Klap, and Munch charge monthly subscription fees ($30–$120/mo) with strict upload limits and credits that expire.
 
-By leveraging **KlipForge**, you can launch and operate a high-margin, legitimate content repurposing service with **zero recurring software costs**, 100% client data privacy, and infinite export volume.
+By leveraging **Clip-It**, you can launch and operate a high-margin, legitimate content repurposing service with **zero recurring software costs**, 100% client data privacy, and infinite export volume.
 
 ---
 
@@ -33,22 +33,22 @@ By leveraging **KlipForge**, you can launch and operate a high-margin, legitimat
    - Primary & Secondary Hex colors (e.g. `#6366F1` and `#F59E0B`).
    - Preferred caption style (e.g. `professional_business` for LinkedIn, `bold_creator` for TikTok).
    - High-resolution transparent PNG logo.
-3. Configure the client workspace in KlipForge:
+3. Configure the client workspace in Clip-It:
    ```bash
-   klipforge doctor
+   clip-it doctor
    ```
 
 ### Step 2: Ingestion & AI Moment Discovery
 1. Run local transcription and heuristic clip discovery:
    ```bash
-   klipforge clips ./client_podcast.mp4 --limit 8 --min-duration 25 --max-duration 55
+   clip-it clips ./client_podcast.mp4 --limit 8 --min-duration 25 --max-duration 55
    ```
 2. Review the scored moments. The heuristic engine evaluates hook strength, sentence completeness, and speaking pace.
 
 ### Step 3: Creative Polish in Visual Studio
-1. Launch KlipForge Studio:
+1. Launch Clip-It Studio:
    ```bash
-   klipforge serve --port 8765
+   clip-it serve --port 8765
    ```
 2. Fine-tune start and end timestamps so the speaker's thoughts finish naturally without awkward cutoffs.
 3. Preview the kinetic captions and verify safe-area clearance (140px+ from bottom).

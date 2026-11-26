@@ -21,9 +21,9 @@ def find_binary(binary_name: str) -> str:
     if venv_bin.exists() and os.access(venv_bin, os.X_OK):
         return str(venv_bin)
 
-    # 3. Check known static locations
+    # 3. Check standard search locations
     potential_paths = [
-        "/Users/zayeem/Documents/Antigravity/gta6_shorts_automation/venv/lib/python3.9/site-packages/static_ffmpeg/bin/darwin_arm64/" + binary_name,
+        os.path.expanduser("~/.local/bin/" + binary_name),
         "/opt/homebrew/bin/" + binary_name,
         "/usr/local/bin/" + binary_name,
         "/usr/bin/" + binary_name,

@@ -3,12 +3,12 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "klipforge"
+name = "clip-it"
 version = "1.0.0.dev1"
 description = "World-class, completely free, open-source, local-first AI video repurposing and short-form content production toolkit."
 readme = "README.md"
 authors = [
-    { name = "KlipForge Contributors", email = "community@klipforge.org" }
+    { name = "Clip-It Contributors", email = "community@clip-it.org" }
 ]
 license = { text = "Apache-2.0" }
 classifiers = [
@@ -52,7 +52,7 @@ dev = [
 ]
 
 [project.scripts]
-klipforge = "video_engine.cli.main:main"
+clip-it = "video_engine.cli.main:main"
 clipforge = "video_engine.cli.main:main"
 
 [tool.setuptools.packages.find]

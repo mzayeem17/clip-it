@@ -1,4 +1,4 @@
-"""KlipForge Standalone CLI application."""
+"""Clip-It Standalone CLI application."""
 from __future__ import annotations
 import argparse
 import json
@@ -35,7 +35,7 @@ def resolve_source(source: str) -> str:
 
 def cmd_doctor(args):
     """Run diagnostic checks on system dependencies."""
-    print("KlipForge Diagnostic Doctor:")
+    print("Clip-It Diagnostic Doctor:")
     print("=" * 40)
     
     ffmpeg_ok = False
@@ -149,7 +149,8 @@ def cmd_render(args):
         subprocess.run(cmd_extract, check=True, capture_output=True)
 
         transcriber = Transcriber()
-        t = transcriber.transcribe(str(temp_wav))
+        task_type = getattr(args, "task", "transcribe")
+        t = transcriber.transcribe(str(temp_wav), task=task_type)
         if temp_wav.exists():
             os.remove(temp_wav)
 
@@ -186,14 +187,14 @@ def cmd_render(args):
 def cmd_serve(args):
     """Launch local visual web editor."""
     from video_engine.web.server import start_server
-    print(f"Starting KlipForge Web Studio at http://{args.host}:{args.port}")
+    print(f"Starting Clip-It Web Studio at http://{args.host}:{args.port}")
     start_server(host=args.host, port=args.port)
 
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="klipforge",
-        description="KlipForge: World-class open-source AI video repurposing toolkit",
+        prog="clip-it",
+        description="Clip-It: World-class open-source AI video repurposing toolkit",
     )
     subparsers = parser.add_subparsers(dest="subcommand", help="Available subcommands")
 
@@ -236,6 +237,7 @@ def main():
     p_rnd.add_argument("--layout", default="blurred_bg", choices=["blurred_bg", "single_speaker", "split_screen"])
     p_rnd.add_argument("--no-captions", action="store_true", help="Render clean uncaptioned video")
     p_rnd.add_argument("--no-audio-norm", action="store_true", help="Skip EBU R128 audio normalization")
+    p_rnd.add_argument("--task", default="transcribe", choices=["transcribe", "translate"], help="Transcription mode ('transcribe' for original or 'translate' for English translation)")
     p_rnd.add_argument("--project", default=None, help="Project ID")
     p_rnd.set_defaults(func=cmd_render)
 

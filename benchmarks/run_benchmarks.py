@@ -59,6 +59,8 @@ def run_benchmarks(sample_video: str):
 
 
 if __name__ == "__main__":
-    test_file = "/Users/zayeem/Documents/Antigravity/gta6_shorts_automation/discard/neon_viral_cut_24s.mp4"
+    test_file = sys.argv[1] if len(sys.argv) > 1 else "./sample.mp4"
     if os.path.exists(test_file):
         run_benchmarks(test_file)
+    else:
+        print(f"Benchmark file not found: {test_file}. Provide path to a video file: python run_benchmarks.py <file.mp4>")

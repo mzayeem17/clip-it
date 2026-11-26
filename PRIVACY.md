@@ -1,9 +1,9 @@
 # Privacy Policy & Data Sovereignty
 
-KlipForge is built on the principle of absolute privacy and local data sovereignty.
+Clip-It is built on the principle of absolute privacy and local data sovereignty.
 
 ## 1. Zero Cloud Telemetry
-- KlipForge does not collect, log, or transmit usage metrics, telemetry, or user behavior by default.
+- Clip-It does not collect, log, or transmit usage metrics, telemetry, or user behavior by default.
 - There are no third-party tracking cookies or external analytics scripts.
 
 ## 2. Local-First Processing
