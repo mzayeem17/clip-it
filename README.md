@@ -1,7 +1,7 @@
 # Clip-It 🎬✨
 ### World-Class, 100% Free & Open-Source, Local-First AI Video Repurposing Toolkit
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/)
 [![Hardware Acceleration](https://img.shields.io/badge/Hardware%20Accel-Apple%20Silicon%20%7C%20NVENC%20%7C%20VAAPI-green)](#hardware-optimization)
 [![Local First](https://img.shields.io/badge/AI-100%25%20Local%20%7C%20No%20API%20Keys%20Required-success)](#triple-intelligence-architecture)
